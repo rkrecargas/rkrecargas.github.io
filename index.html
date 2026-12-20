@@ -12,10 +12,11 @@ header{position:sticky;top:0;background:#12121F;z-index:30;display:flex;justify-
 .logo{font-weight:900;font-size:22px;line-height:1}.logo span{color:var(--verde2)}.logo small{font-size:10px;letter-spacing:1px;color:#aaa}
 .topbtn{background:var(--verde);color:white;border:none;padding:9px 14px;border-radius:20px;font-weight:900;cursor:pointer}
 .pantalla{display:none}.pantalla.activa{display:block}
-.hero{margin:15px;border-radius:20px;overflow:hidden;position:relative;border:1px solid #2A2A40;background:#000;aspect-ratio:16/8;display:flex;align-items:flex-end;min-height:200px}
-.hero .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity .8s}
+/* BANNER CORREGIDO - LLENA TODO */
+.hero{margin:15px;border-radius:20px;overflow:hidden;position:relative;border:1px solid #2A2A40;background:#000;aspect-ratio:16/9;display:flex;align-items:flex-end;min-height:200px}
+.hero .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;opacity:0;transition:opacity .8s}
 .hero .slide.activo{opacity:1}
-.hero .fijo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:1 !important}
+.hero .fijo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;opacity:1 !important}
 .hero-text{position:relative;z-index:2;padding:15px;width:100%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85))}
 .badge{background:var(--verde);color:white;font-size:11px;font-weight:900;padding:5px 10px;border-radius:20px}
 .hero-text h1{font-size:28px;margin:6px 0 2px}.hero-text p{font-size:12px;color:#ddd}
@@ -47,9 +48,9 @@ header{position:sticky;top:0;background:#12121F;z-index:30;display:flex;justify-
 .prod{background:#1A1A2E;border:1px solid #2A2A40;border-radius:14px;padding:12px;cursor:pointer;display:flex;align-items:center;gap:12px}
 .prod.selec{border-color:var(--verde);background:#0F2A15}
 .prod .info{flex:1}.prod b{font-size:15px;display:block}.prod span{font-weight:900;color:var(--verde2);font-size:16px;display:block;margin-top:3px}
-.prod .icono{width:88px;height:62px;flex-shrink:0;background:#000;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.prod .icono img{width:100%;height:100%;object-fit:contain;display:block;transform:scale(var(--s,1))}
-.s1{--s:.55}.s2{--s:.68}.s3{--s:.82}.s4{--s:.95}.s5{--s:1.08}
+/* ICONOS GRANDES CORREGIDO */
+.prod .icono{width:85px;height:60px;flex-shrink:0;background:#000;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.prod .icono img{width:100%;height:100%;object-fit:cover;display:block;transform:none !important}
 .btn-comprar{background:var(--verde);color:white;border:none;padding:10px 14px;border-radius:20px;font-weight:900;cursor:pointer;white-space:nowrap}
 .resumen{background:#141423;border:1px solid #2A2A40;border-radius:18px;padding:16px}
 .resumen h3{letter-spacing:1px;color:#aaa;font-size:13px}.resumen .fila{display:flex;justify-content:space-between;margin:10px 0;font-size:14px}.resumen .total{font-size:24px;font-weight:900;color:var(--verde2)}
@@ -67,7 +68,7 @@ header{position:sticky;top:0;background:#12121F;z-index:30;display:flex;justify-
 .barra-total button{background:white;color:#00A344;border:none;padding:10px 16px;border-radius:12px;font-weight:900;cursor:pointer}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#12121F;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #2A2A40;z-index:20}
 .bottom a{color:#888;text-decoration:none;font-size:12px;text-align:center;flex:1}.bottom a.activo{color:var(--verde2);font-weight:900}
-@media(max-width:700px){.layout{flex-direction:column}.right{width:100%;position:static}.catalogo{grid-template-columns:repeat(4,1fr);gap:6px}.cat-card p{display:none}.hero{aspect-ratio:16/10}}
+@media(max-width:700px){.layout{flex-direction:column}.right{width:100%;position:static}.catalogo{grid-template-columns:repeat(2,1fr);gap:10px}.cat-card p{display:none}.hero{aspect-ratio:16/10;min-height:180px}.hero-text h1{font-size:22px}.hero-text p{font-size:11px}.btn-rojo{width:140px;padding:9px;font-size:12px}.prod .icono{width:80px;height:58px}.prod b{font-size:13px}}
 </style>
 </head>
 <body>
@@ -92,35 +93,35 @@ header{position:sticky;top:0;background:#12121F;z-index:30;display:flex;justify-
 <div class="paso"><h2>1. Ingresa ID del jugador</h2><p>Paso 1 de 3 - Recarga manual.</p><label>Tu ID de Free Fire *</label><input id="idJugador" placeholder="Ej: 3535409686" inputmode="numeric"><label>Tu nombre en el juego (opcional)</label><input id="nombreJugador" placeholder="Ej: Leo Headshot"><button class="btn-verde" id="btnVerificar" onclick="verificarID()">✅ VERIFICAR ID</button><div class="verificado" id="verificado">✅ Listo! Tu cuenta está verificada</div><div style="margin-top:12px"><small><b>¿YA RECARGASTE ANTES? TOCA TU ID:</b></small><div class="ultimas" id="ultimas"></div></div></div>
 <div class="paso"><h2>2. Elige tu paquete</h2><p>Paso 2 de 3</p><div class="tabs"><button class="activo" onclick="mostrarTab('diamantes',this)">💎 Diamantes</button><button onclick="mostrarTab('pases',this)">🎟️ Pase Booyah</button><button onclick="mostrarTab('fragmentos',this)">🔷 Fragmentos</button><button onclick="mostrarTab('cajas',this)">📦 Caja de Fragmentos</button></div>
 <div class="seccion-prod activa" id="tab-diamantes"><div class="grid-prod">
-<div class="prod" onclick="elegir(this,'110 Diamantes',3.30)"><div class="info"><b>110 Diamantes</b><span>S/ 3.30</span></div><div class="icono s1"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'341 Diamantes',9.90)"><div class="info"><b>341 Diamantes</b><span>S/ 9.90</span></div><div class="icono s1"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'572 Diamantes',16.50)"><div class="info"><b>572 Diamantes</b><span>S/ 16.50</span></div><div class="icono s2"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'913 Diamantes',24.75)"><div class="info"><b>913 Diamantes</b><span>S/ 24.75</span></div><div class="icono s2"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'1166 Diamantes',28.60)"><div class="info"><b>1166 Diamantes</b><span>S/ 28.60</span></div><div class="icono s3"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'1738 Diamantes',46.20)"><div class="info"><b>1738 Diamantes</b><span>S/ 46.20</span></div><div class="icono s3"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'2398 Diamantes OFERTA',51.70)"><div class="info"><b>2398 Diamantes 🔥 OFERTA</b><span>S/ 51.70</span></div><div class="icono s4"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'3905 Diamantes',83.60)"><div class="info"><b>3905 Diamantes</b><span>S/ 83.60</span></div><div class="icono s4"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'6160 Diamantes',132)"><div class="info"><b>6160 Diamantes</b><span>S/ 132.00</span></div><div class="icono s5"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'11000 Diamantes',239.80)"><div class="info"><b>11000 Diamantes</b><span>S/ 239.80</span></div><div class="icono s5"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'16500 Diamantes OFERTA',347.60)"><div class="info"><b>16500 Diamantes 🔥 OFERTA</b><span>S/ 347.60</span></div><div class="icono s5"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'110 Diamantes',3.30)"><div class="info"><b>110 Diamantes</b><span>S/ 3.30</span></div><div class="icono"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'341 Diamantes',9.90)"><div class="info"><b>341 Diamantes</b><span>S/ 9.90</span></div><div class="icono"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'572 Diamantes',16.50)"><div class="info"><b>572 Diamantes</b><span>S/ 16.50</span></div><div class="icono"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'913 Diamantes',24.75)"><div class="info"><b>913 Diamantes</b><span>S/ 24.75</span></div><div class="icono"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'1166 Diamantes',28.60)"><div class="info"><b>1166 Diamantes</b><span>S/ 28.60</span></div><div class="icono"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'1738 Diamantes',46.20)"><div class="info"><b>1738 Diamantes</b><span>S/ 46.20</span></div><div class="icono"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'2398 Diamantes OFERTA',51.70)"><div class="info"><b>2398 Diamantes 🔥 OFERTA</b><span>S/ 51.70</span></div><div class="icono"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'3905 Diamantes',83.60)"><div class="info"><b>3905 Diamantes</b><span>S/ 83.60</span></div><div class="icono"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'6160 Diamantes',132)"><div class="info"><b>6160 Diamantes</b><span>S/ 132.00</span></div><div class="icono"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'11000 Diamantes',239.80)"><div class="info"><b>11000 Diamantes</b><span>S/ 239.80</span></div><div class="icono"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'16500 Diamantes OFERTA',347.60)"><div class="info"><b>16500 Diamantes 🔥 OFERTA</b><span>S/ 347.60</span></div><div class="icono"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
 </div></div>
 <div class="seccion-prod" id="tab-pases"><div class="grid-prod"><div class="prod" onclick="elegir(this,'1 Pase Booyah',5)"><div class="info"><b>1 Pase Booyah</b><span>S/ 5.00</span></div><div class="icono"><img src="pase.jpg"></div><button class="btn-comprar">COMPRAR</button></div></div></div>
 <div class="seccion-prod" id="tab-fragmentos"><div class="grid-prod">
-<div class="prod" onclick="elegir(this,'30 Fragmentos',3)"><div class="info"><b>30 Fragmentos</b><span>S/ 3.00</span></div><div class="icono s1"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'90 Fragmentos',10)"><div class="info"><b>90 Fragmentos</b><span>S/ 10.00</span></div><div class="icono s2"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'150 Fragmentos',15)"><div class="info"><b>150 Fragmentos</b><span>S/ 15.00</span></div><div class="icono s2"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'300 Fragmentos',28)"><div class="info"><b>300 Fragmentos</b><span>S/ 28.00</span></div><div class="icono s3"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'600 Fragmentos',54)"><div class="info"><b>600 Fragmentos</b><span>S/ 54.00</span></div><div class="icono s4"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'1200 Fragmentos',96)"><div class="info"><b>1200 Fragmentos</b><span>S/ 96.00</span></div><div class="icono s5"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'1500 Fragmentos OFERTA',120)"><div class="info"><b>1500 Fragmentos 🔥 OFERTA</b><span>S/ 120.00</span></div><div class="icono s5"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'30 Fragmentos',3)"><div class="info"><b>30 Fragmentos</b><span>S/ 3.00</span></div><div class="icono"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'90 Fragmentos',10)"><div class="info"><b>90 Fragmentos</b><span>S/ 10.00</span></div><div class="icono"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'150 Fragmentos',15)"><div class="info"><b>150 Fragmentos</b><span>S/ 15.00</span></div><div class="icono"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'300 Fragmentos',28)"><div class="info"><b>300 Fragmentos</b><span>S/ 28.00</span></div><div class="icono"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'600 Fragmentos',54)"><div class="info"><b>600 Fragmentos</b><span>S/ 54.00</span></div><div class="icono"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'1200 Fragmentos',96)"><div class="info"><b>1200 Fragmentos</b><span>S/ 96.00</span></div><div class="icono"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'1500 Fragmentos OFERTA',120)"><div class="info"><b>1500 Fragmentos 🔥 OFERTA</b><span>S/ 120.00</span></div><div class="icono"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
 </div></div>
 <div class="seccion-prod" id="tab-cajas"><div class="grid-prod">
-<div class="prod" onclick="elegir(this,'18 Caja de Fragmentos',11)"><div class="info"><b>18 Caja de Fragmentos</b><span>S/ 11.00</span></div><div class="icono s1"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'30 Caja de Fragmentos',17)"><div class="info"><b>30 Caja de Fragmentos</b><span>S/ 17.00</span></div><div class="icono s2"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'60 Caja de Fragmentos',32)"><div class="info"><b>60 Caja de Fragmentos</b><span>S/ 32.00</span></div><div class="icono s3"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'120 Caja de Fragmentos',62)"><div class="info"><b>120 Caja de Fragmentos</b><span>S/ 62.00</span></div><div class="icono s4"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'240 Caja de Fragmentos',120)"><div class="info"><b>240 Caja de Fragmentos</b><span>S/ 120.00</span></div><div class="icono s5"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
-<div class="prod" onclick="elegir(this,'300 Caja de Fragmentos OFERTA',150)"><div class="info"><b>300 Caja de Fragmentos 🔥 OFERTA</b><span>S/ 150.00</span></div><div class="icono s5"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'18 Caja de Fragmentos',11)"><div class="info"><b>18 Caja de Fragmentos</b><span>S/ 11.00</span></div><div class="icono"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'30 Caja de Fragmentos',17)"><div class="info"><b>30 Caja de Fragmentos</b><span>S/ 17.00</span></div><div class="icono"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'60 Caja de Fragmentos',32)"><div class="info"><b>60 Caja de Fragmentos</b><span>S/ 32.00</span></div><div class="icono"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'120 Caja de Fragmentos',62)"><div class="info"><b>120 Caja de Fragmentos</b><span>S/ 62.00</span></div><div class="icono"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'240 Caja de Fragmentos',120)"><div class="info"><b>240 Caja de Fragmentos</b><span>S/ 120.00</span></div><div class="icono"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'300 Caja de Fragmentos OFERTA',150)"><div class="info"><b>300 Caja de Fragmentos 🔥 OFERTA</b><span>S/ 150.00</span></div><div class="icono"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
 </div></div>
 </div></div>
 <div class="right"><div class="resumen"><h3>🧾 RESUMEN</h3><div class="fila"><span>Paquete:</span><b id="resumen-paquete">-- Toca un paquete --</b></div><div class="fila"><span>ID:</span><b id="resumen-id">-- Pon tu ID --</b></div><div class="fila"><span>Nombre:</span><b id="resumen-nombre">-- Opcional --</b></div><div class="fila"><span>Entrega:</span><b>⚡ Manual rápida</b></div><div class="fila"><span>TOTAL:</span><span class="total" id="resumen-total">S/ 0.00</span></div><button class="btn-verde" onclick="abrirConfirmar()">👉 CONTINUAR Y PAGAR</button></div><a class="btn-ayuda" href="https://wa.me/51918465272?text=Hola%20RK%20necesito%20ayuda" target="_blank">💬 ¿TIENES DUDAS? PIDE AYUDA AQUÍ</a></div>
