@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RK - Recargas Free Fire</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0B0B16;color:white;padding-bottom:90px;overflow-x:hidden}
+:root{--verde:#00C853;--verde2:#00E676}
+header{position:sticky;top:0;background:#12121F;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid #2A2A40}
+.logo{font-weight:900;font-size:22px;line-height:1}.logo span{color:var(--verde2)}.logo small{font-size:10px;letter-spacing:1px;color:#aaa}
+.topbtn{background:var(--verde);color:white;border:none;padding:9px 14px;border-radius:20px;font-weight:900;cursor:pointer}
+.pantalla{display:none}.pantalla.activa{display:block}
+.hero{margin:15px;border-radius:20px;overflow:hidden;position:relative;border:1px solid #2A2A40;background:#000;aspect-ratio:16/8;display:flex;align-items:flex-end;min-height:200px}
+.hero .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity .8s}
+.hero .slide.activo{opacity:1}
+.hero .fijo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:1 !important}
+.hero-text{position:relative;z-index:2;padding:15px;width:100%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85))}
+.badge{background:var(--verde);color:white;font-size:11px;font-weight:900;padding:5px 10px;border-radius:20px}
+.hero-text h1{font-size:28px;margin:6px 0 2px}.hero-text p{font-size:12px;color:#ddd}
+.btn-rojo{background:var(--verde);color:white;border:none;padding:11px;border-radius:12px;font-weight:900;width:175px;cursor:pointer;font-size:14px;margin-top:8px}
+.puntos{position:absolute;bottom:8px;right:15px;z-index:3;display:flex;gap:6px}
+.puntos span{width:8px;height:8px;border-radius:50%;background:#777;cursor:pointer}
+.puntos span.activo{background:white}
+.buscar{margin:0 15px 5px;background:#1A1A2E;border:1px solid #2A2A40;border-radius:20px;padding:12px 14px;color:#888;font-size:14px}
+.promo{margin:15px;background:#0F1A0F;border:1px solid #00C85333;border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center}
+.promo b{color:#FFD700}
+.titulo{padding:8px 15px;font-weight:900;font-size:15px}
+.catalogo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 15px}
+.cat-card{background:#141423;border-radius:14px;overflow:hidden;border:1px solid #2A2A40;cursor:pointer}
+.cat-card .cat-img{height:110px;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:26px}
+.cat-card .cat-img img{width:100%;height:100%;object-fit:cover}
+.cat-card div{padding:8px}.cat-card b{font-size:12px;display:block}.cat-card p{font-size:11px;color:#aaa}.cat-card span{color:var(--verde2);font-weight:900;font-size:11px}
+.layout{display:flex;gap:15px;padding:0 15px;align-items:flex-start}
+.left{flex:1;min-width:0}.right{width:300px;position:sticky;top:70px}
+.paso{background:#141423;margin-bottom:12px;border:1px solid #2A2A40;border-radius:18px;padding:16px}
+.paso h2{font-size:17px}.paso p{color:#aaa;font-size:13px;margin-top:4px}
+.paso label{font-size:13px;font-weight:900;display:block;margin-top:12px}
+.paso input{width:100%;padding:14px;border-radius:12px;border:1px solid #2A2A40;background:#0B0B16;color:white;margin-top:6px;font-size:16px;font-weight:bold;text-align:center}
+.btn-verde{background:var(--verde);color:white;border:none;padding:14px;border-radius:12px;width:100%;font-weight:900;margin-top:12px;cursor:pointer;font-size:16px}
+.verificado{background:#0F2A15;border:1px solid #00C853;border-radius:12px;padding:12px;margin-top:10px;display:none;text-align:center;font-weight:900;color:#00E676}
+.ultimas{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ultimas button{background:#222;border:1px solid #444;color:white;padding:8px 13px;border-radius:20px;cursor:pointer;font-weight:bold}
+.tabs{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:5px}.tabs button{padding:10px 16px;border-radius:20px;border:1px solid #333;background:#1A1A2E;color:white;font-weight:900;cursor:pointer;white-space:nowrap}.tabs button.activo{background:var(--verde);border-color:var(--verde)}
+.seccion-prod{display:none}.seccion-prod.activa{display:block}
+.grid-prod{display:flex;flex-direction:column;gap:10px}
+.prod{background:#1A1A2E;border:1px solid #2A2A40;border-radius:14px;padding:12px;cursor:pointer;display:flex;align-items:center;gap:12px}
+.prod.selec{border-color:var(--verde);background:#0F2A15}
+.prod .info{flex:1}.prod b{font-size:15px;display:block}.prod span{font-weight:900;color:var(--verde2);font-size:16px;display:block;margin-top:3px}
+.prod .icono{width:88px;height:62px;flex-shrink:0;background:#000;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.prod .icono img{width:100%;height:100%;object-fit:contain;display:block;transform:scale(var(--s,1))}
+.s1{--s:.55}.s2{--s:.68}.s3{--s:.82}.s4{--s:.95}.s5{--s:1.08}
+.btn-comprar{background:var(--verde);color:white;border:none;padding:10px 14px;border-radius:20px;font-weight:900;cursor:pointer;white-space:nowrap}
+.resumen{background:#141423;border:1px solid #2A2A40;border-radius:18px;padding:16px}
+.resumen h3{letter-spacing:1px;color:#aaa;font-size:13px}.resumen .fila{display:flex;justify-content:space-between;margin:10px 0;font-size:14px}.resumen .total{font-size:24px;font-weight:900;color:var(--verde2)}
+.btn-ayuda{display:block;background:#25D366;color:white;text-decoration:none;padding:14px;border-radius:14px;font-weight:900;margin:12px 0;text-align:center}
+.social{margin:20px 15px 5px;background:#141423;border:1px solid #2A2A40;border-radius:16px;padding:16px;text-align:center}
+.social h3{font-size:14px}.social a{display:inline-block;margin:10px 5px 0;background:#1A1A2E;border:1px solid #333;color:white;text-decoration:none;padding:10px 14px;border-radius:20px;font-weight:900;font-size:13px}.social .wsp{background:#25D366;border-color:#25D366}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:15px}.modal.abierto{display:flex}
+.modal-box{background:#141423;border:1px solid var(--verde);border-radius:20px;padding:20px;width:100%;max-width:400px;max-height:90vh;overflow-y:auto}
+.modal-box h2{color:white;text-align:center}.modal-box .fila{display:flex;justify-content:space-between;margin:12px 0;font-size:15px}.modal-box .total{color:var(--verde2);font-size:20px;font-weight:900}
+.qr-box{background:#0B0B16;border:1px solid #333;border-radius:16px;padding:14px;text-align:center;margin-top:12px}.qr-box img{width:180px;height:180px;background:white;border-radius:12px;padding:5px;object-fit:contain}
+.btn-wsp{display:block;background:#25D366;color:white;text-decoration:none;padding:15px;border-radius:14px;font-weight:900;margin-top:12px;text-align:center}
+.btn-copy{background:var(--verde);color:white;border:none;padding:11px;border-radius:10px;width:100%;font-weight:900;margin-top:10px;cursor:pointer}
+.btns-modal{display:flex;gap:10px;margin-top:15px}.btns-modal button{flex:1;padding:13px;border-radius:12px;font-weight:900;border:none;cursor:pointer}.btn-volver{background:#333;color:white}.btn-confirmar{background:var(--verde);color:white}
+.barra-total{position:fixed;bottom:55px;left:10px;right:10px;background:var(--verde);color:white;border-radius:16px;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;z-index:25}
+.barra-total button{background:white;color:#00A344;border:none;padding:10px 16px;border-radius:12px;font-weight:900;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#12121F;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #2A2A40;z-index:20}
+.bottom a{color:#888;text-decoration:none;font-size:12px;text-align:center;flex:1}.bottom a.activo{color:var(--verde2);font-weight:900}
+@media(max-width:700px){.layout{flex-direction:column}.right{width:100%;position:static}.catalogo{grid-template-columns:repeat(4,1fr);gap:6px}.cat-card p{display:none}.hero{aspect-ratio:16/10}}
+</style>
+</head>
+<body>
+<header><div class="logo">RK <span>RECARGAS</span><br><small>CENTRO DE RECARGAS RK</small></div><button class="topbtn" onclick="irAFF()">Recargar →</button></header>
+<div id="pantalla-tienda" class="pantalla activa">
+<div class="hero"><img class="slide activo" src="banner1.jpg"><img class="slide" src="banner2.jpg"><div class="hero-text"><span class="badge">RECARGA DIRECTA</span><h1>Free Fire</h1><p>Diamantes, Pases y Membresías<br>Recarga manual rápida y segura a tu ID.</p><button class="btn-rojo" onclick="irAFF()">Recargar ahora →</button></div><div class="puntos"><span class="activo" onclick="cambiarSlide(0)"></span><span onclick="cambiarSlide(1)"></span></div></div>
+<div class="buscar">🔍 Buscar juego...</div>
+<div class="promo"><div style="font-size:32px">🎁</div><div><b>¡La Navidad llegó a RK Recargas!</b><br><small style="color:#ccc">Disfruta tus juegos favoritos con los mejores precios para esta Navidad.</small></div></div>
+<div class="titulo">● CATÁLOGO DE JUEGOS & PINES</div>
+<div class="catalogo">
+<div class="cat-card" onclick="irAFF()"><div class="cat-img"><img src="banner1.jpg"></div><div><b>Free Fire</b><p>Diamantes</p><span>VER →</span></div></div>
+<div class="cat-card" onclick="alert('Blood Strike próximamente')"><div class="cat-img">🎯</div><div><b>Blood Strike</b><p>Próximamente</p><span>PRÓXIMAMENTE</span></div></div>
+<div class="cat-card" onclick="alert('Mobile Legends próximamente')"><div class="cat-img">⚔️</div><div><b>Mobile Legends</b><p>Próximamente</p><span>PRÓXIMAMENTE</span></div></div>
+<div class="cat-card" onclick="alert('Roblox próximamente')"><div class="cat-img">🧱</div><div><b>Roblox</b><p>Próximamente</p><span>PRÓXIMAMENTE</span></div></div>
+</div>
+<div class="social"><h3>SÍGUENOS PARA MÁS PREMIOS</h3><a class="wsp" href="https://chat.whatsapp.com/Kti2er2QQ2w3ZQ376Het12" target="_blank">👥 Grupo de WhatsApp</a><a class="wsp" href="https://whatsapp.com/channel/0029VbDwSto6hENlEUhEr52i" target="_blank">📱 Comunidad de WhatsApp</a><br><a href="https://www.tiktok.com/@centro_de_recargas_rk" target="_blank">🎵 TikTok</a><a href="https://www.instagram.com/recargas_rk_2026" target="_blank">📸 Instagram</a><a href="https://www.facebook.com/share/1JQgfAc2W2/" target="_blank">📘 Facebook</a><p style="color:#888;font-size:12px;margin-top:10px">Recarga manual | Lunes a Viernes 9:00 AM - 2:00 AM</p></div>
+<a class="btn-ayuda" style="margin:12px 15px" href="https://wa.me/51918465272?text=Hola%20RK%20necesito%20ayuda" target="_blank">💬 ¿DUDAS? ESCRÍBENOS POR WHATSAPP</a>
+</div>
+<div id="pantalla-ff" class="pantalla">
+<div class="hero" style="min-height:160px"><img class="fijo" src="banner1.jpg"><div class="hero-text"><span class="badge">RECARGA DIRECTA</span><h2>Recarga Free Fire en un solo lugar</h2><p>Diamantes, Pases y Fragmentos - Manual y rápida.</p></div></div>
+<div class="layout"><div class="left">
+<div class="paso"><h2>1. Ingresa ID del jugador</h2><p>Paso 1 de 3 - Recarga manual.</p><label>Tu ID de Free Fire *</label><input id="idJugador" placeholder="Ej: 3535409686" inputmode="numeric"><label>Tu nombre en el juego (opcional)</label><input id="nombreJugador" placeholder="Ej: Leo Headshot"><button class="btn-verde" id="btnVerificar" onclick="verificarID()">✅ VERIFICAR ID</button><div class="verificado" id="verificado">✅ Listo! Tu cuenta está verificada</div><div style="margin-top:12px"><small><b>¿YA RECARGASTE ANTES? TOCA TU ID:</b></small><div class="ultimas" id="ultimas"></div></div></div>
+<div class="paso"><h2>2. Elige tu paquete</h2><p>Paso 2 de 3</p><div class="tabs"><button class="activo" onclick="mostrarTab('diamantes',this)">💎 Diamantes</button><button onclick="mostrarTab('pases',this)">🎟️ Pase Booyah</button><button onclick="mostrarTab('fragmentos',this)">🔷 Fragmentos</button><button onclick="mostrarTab('cajas',this)">📦 Caja de Fragmentos</button></div>
+<div class="seccion-prod activa" id="tab-diamantes"><div class="grid-prod">
+<div class="prod" onclick="elegir(this,'110 Diamantes',3.30)"><div class="info"><b>110 Diamantes</b><span>S/ 3.30</span></div><div class="icono s1"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'341 Diamantes',9.90)"><div class="info"><b>341 Diamantes</b><span>S/ 9.90</span></div><div class="icono s1"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'572 Diamantes',16.50)"><div class="info"><b>572 Diamantes</b><span>S/ 16.50</span></div><div class="icono s2"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'913 Diamantes',24.75)"><div class="info"><b>913 Diamantes</b><span>S/ 24.75</span></div><div class="icono s2"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'1166 Diamantes',28.60)"><div class="info"><b>1166 Diamantes</b><span>S/ 28.60</span></div><div class="icono s3"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'1738 Diamantes',46.20)"><div class="info"><b>1738 Diamantes</b><span>S/ 46.20</span></div><div class="icono s3"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'2398 Diamantes OFERTA',51.70)"><div class="info"><b>2398 Diamantes 🔥 OFERTA</b><span>S/ 51.70</span></div><div class="icono s4"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'3905 Diamantes',83.60)"><div class="info"><b>3905 Diamantes</b><span>S/ 83.60</span></div><div class="icono s4"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'6160 Diamantes',132)"><div class="info"><b>6160 Diamantes</b><span>S/ 132.00</span></div><div class="icono s5"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'11000 Diamantes',239.80)"><div class="info"><b>11000 Diamantes</b><span>S/ 239.80</span></div><div class="icono s5"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'16500 Diamantes OFERTA',347.60)"><div class="info"><b>16500 Diamantes 🔥 OFERTA</b><span>S/ 347.60</span></div><div class="icono s5"><img src="logo-diamantes.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+</div></div>
+<div class="seccion-prod" id="tab-pases"><div class="grid-prod"><div class="prod" onclick="elegir(this,'1 Pase Booyah',5)"><div class="info"><b>1 Pase Booyah</b><span>S/ 5.00</span></div><div class="icono"><img src="pase.jpg"></div><button class="btn-comprar">COMPRAR</button></div></div></div>
+<div class="seccion-prod" id="tab-fragmentos"><div class="grid-prod">
+<div class="prod" onclick="elegir(this,'30 Fragmentos',3)"><div class="info"><b>30 Fragmentos</b><span>S/ 3.00</span></div><div class="icono s1"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'90 Fragmentos',10)"><div class="info"><b>90 Fragmentos</b><span>S/ 10.00</span></div><div class="icono s2"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'150 Fragmentos',15)"><div class="info"><b>150 Fragmentos</b><span>S/ 15.00</span></div><div class="icono s2"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'300 Fragmentos',28)"><div class="info"><b>300 Fragmentos</b><span>S/ 28.00</span></div><div class="icono s3"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'600 Fragmentos',54)"><div class="info"><b>600 Fragmentos</b><span>S/ 54.00</span></div><div class="icono s4"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'1200 Fragmentos',96)"><div class="info"><b>1200 Fragmentos</b><span>S/ 96.00</span></div><div class="icono s5"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'1500 Fragmentos OFERTA',120)"><div class="info"><b>1500 Fragmentos 🔥 OFERTA</b><span>S/ 120.00</span></div><div class="icono s5"><img src="logo-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+</div></div>
+<div class="seccion-prod" id="tab-cajas"><div class="grid-prod">
+<div class="prod" onclick="elegir(this,'18 Caja de Fragmentos',11)"><div class="info"><b>18 Caja de Fragmentos</b><span>S/ 11.00</span></div><div class="icono s1"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'30 Caja de Fragmentos',17)"><div class="info"><b>30 Caja de Fragmentos</b><span>S/ 17.00</span></div><div class="icono s2"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'60 Caja de Fragmentos',32)"><div class="info"><b>60 Caja de Fragmentos</b><span>S/ 32.00</span></div><div class="icono s3"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'120 Caja de Fragmentos',62)"><div class="info"><b>120 Caja de Fragmentos</b><span>S/ 62.00</span></div><div class="icono s4"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'240 Caja de Fragmentos',120)"><div class="info"><b>240 Caja de Fragmentos</b><span>S/ 120.00</span></div><div class="icono s5"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+<div class="prod" onclick="elegir(this,'300 Caja de Fragmentos OFERTA',150)"><div class="info"><b>300 Caja de Fragmentos 🔥 OFERTA</b><span>S/ 150.00</span></div><div class="icono s5"><img src="logo-caja-fragmentos.jpg"></div><button class="btn-comprar">COMPRAR</button></div>
+</div></div>
+</div></div>
+<div class="right"><div class="resumen"><h3>🧾 RESUMEN</h3><div class="fila"><span>Paquete:</span><b id="resumen-paquete">-- Toca un paquete --</b></div><div class="fila"><span>ID:</span><b id="resumen-id">-- Pon tu ID --</b></div><div class="fila"><span>Nombre:</span><b id="resumen-nombre">-- Opcional --</b></div><div class="fila"><span>Entrega:</span><b>⚡ Manual rápida</b></div><div class="fila"><span>TOTAL:</span><span class="total" id="resumen-total">S/ 0.00</span></div><button class="btn-verde" onclick="abrirConfirmar()">👉 CONTINUAR Y PAGAR</button></div><a class="btn-ayuda" href="https://wa.me/51918465272?text=Hola%20RK%20necesito%20ayuda" target="_blank">💬 ¿TIENES DUDAS? PIDE AYUDA AQUÍ</a></div>
+</div></div>
+<div class="modal" id="modal"><div class="modal-box"><h2>¿TODO ESTÁ BIEN? 🤔</h2><p style="text-align:center;color:#aaa;font-size:13px">Revisa antes de pagar</p><div class="fila"><span>Paquete</span><b id="conf-paquete">---</b></div><div class="fila"><span>ID</span><b id="conf-id">---</b></div><div class="fila"><span>Nombre</span><b id="conf-nombre">---</b></div><div class="fila"><span>Total</span><span class="total" id="conf-total">S/ 0.00</span></div><div class="qr-box"><b>💜 PAGA CON YAPE</b><p>1. Escanea el QR<br>2. Paga el total exacto<br>3. Manda tu captura</p><img src="qr-yape.jpg"><p><b>Marco Antonio Luque Palacios</b></p><p style="font-size:20px;font-weight:900">948 514 771</p><button class="btn-copy" onclick="navigator.clipboard.writeText('948514771');alert('✅ Número copiado')">📋 COPIAR NÚMERO</button></div><a id="btnWsp" class="btn-wsp" href="https://wa.me/51918465272" target="_blank">✅ YA PAGUÉ, MANDAR CAPTURA</a><div class="btns-modal"><button class="btn-volver" onclick="cerrarConfirmar()">⬅ Volver</button><button class="btn-confirmar" onclick="cerrarConfirmar();document.getElementById('btnWsp').click()">✅ Sí, todo bien</button></div></div></div>
+<div class="barra-total" id="barraTotal" style="display:none"><div><small>Tu total:</small><br><b id="barra-total-text">S/ 0.00</b></div><button onclick="abrirConfirmar()">Pagar 👉</button></div>
+<div class="bottom"><a href="#" class="activo" onclick="irATienda();return false">🏠<br>Tienda</a><a href="#" onclick="irAFF();return false">💜<br>Recargar</a><a href="https://wa.me/51918465272?text=Hola%20RK%20necesito%20ayuda" target="_blank">💬<br>Ayuda</a></div>
+<script>
+let slideActual=0;
+function cambiarSlide(n){
+  slideActual=n;
+  document.querySelectorAll('#pantalla-tienda .hero').forEach(hero=>{
+    hero.querySelectorAll('.slide').forEach((s,i)=>{ s.classList.toggle('activo', i===n) });
+  });
+  document.querySelectorAll('.puntos span').forEach((d,i)=>{d.classList.toggle('activo',i===n)});
+}
+setInterval(()=>{cambiarSlide(slideActual===0?1:0)},4000);
+let paqueteElegido="", precioElegido=0;
+let ultimas = JSON.parse(localStorage.getItem('rk_ultimas')||'[]');
+function mostrarUltimas(){let c=document.getElementById('ultimas');c.innerHTML='';if(!ultimas.length){c.innerHTML='<small style="color:#999">Aún no hay IDs guardados</small>';return;}ultimas.forEach(id=>{let b=document.createElement('button');b.textContent=id;b.onclick=()=>{document.getElementById('idJugador').value=id;verificarID();};c.appendChild(b);});}
+mostrarUltimas();
+function irAFF(){document.getElementById('pantalla-tienda').classList.remove('activa');document.getElementById('pantalla-ff').classList.add('activa');window.scrollTo({top:0,behavior:'smooth'});}
+function irATienda(){document.getElementById('pantalla-ff').classList.remove('activa');document.getElementById('pantalla-tienda').classList.add('activa');window.scrollTo({top:0,behavior:'smooth'});}
+function verificarID(){let id=document.getElementById('idJugador').value.trim();let nombre=document.getElementById('nombreJugador').value.trim()||'Sin nombre';if(id.length<5){alert('Escribe tu ID primero');return;}let btn=document.getElementById('btnVerificar');btn.textContent='⏳ Verificando...';btn.disabled=true;setTimeout(()=>{btn.textContent='✅ VERIFICAR ID';btn.disabled=false;document.getElementById('verificado').style.display='block';document.getElementById('resumen-id').textContent=id;document.getElementById('resumen-nombre').textContent=nombre;if(!ultimas.includes(id)){ultimas.unshift(id);ultimas=ultimas.slice(0,3);localStorage.setItem('rk_ultimas',JSON.stringify(ultimas));mostrarUltimas();}actualizarWsp();},900);}
+function mostrarTab(t,btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('activo'));if(btn)btn.classList.add('activo');document.querySelectorAll('.seccion-prod').forEach(s=>s.classList.remove('activa'));document.getElementById('tab-'+t).classList.add('activa');}
+function elegir(el,nombre,precio){document.querySelectorAll('.prod').forEach(p=>p.classList.remove('selec'));el.classList.add('selec');paqueteElegido=nombre;precioElegido=precio;document.getElementById('resumen-paquete').textContent=nombre;document.getElementById('resumen-total').textContent='S/ '+precio.toFixed(2);document.getElementById('barraTotal').style.display='flex';document.getElementById('barra-total-text').textContent='S/ '+precio.toFixed(2);actualizarWsp();}
+function abrirConfirmar(){let id=document.getElementById('idJugador').value.trim();let nombre=document.getElementById('nombreJugador').value.trim()||'Sin nombre';if(!id){alert('Paso 1: Escribe tu ID primero');document.getElementById('idJugador').focus();return;}if(!paqueteElegido){alert('Paso 2: Toca un paquete primero');return;}document.getElementById('conf-paquete').textContent=paqueteElegido;document.getElementById('conf-id').textContent=id;document.getElementById('conf-nombre').textContent=nombre;document.getElementById('conf-total').textContent='S/ '+precioElegido.toFixed(2);document.getElementById('modal').classList.add('abierto');actualizarWsp();}
+function cerrarConfirmar(){document.getElementById('modal').classList.remove('abierto');}
+function actualizarWsp(){let id=document.getElementById('idJugador').value;let nombre=document.getElementById('nombreJugador').value;let msg="Hola RK quiero recargar%0A%0AID: "+id+"%0ANombre: "+nombre+"%0APaquete: "+paqueteElegido+"%0ATotal: S/ "+precioElegido.toFixed(2)+"%0A%0AYa pague, te mando mi captura";document.getElementById('btnWsp').href="https://wa.me/51918465272?text="+msg;}
+document.getElementById('nombreJugador').addEventListener('input',()=>{document.getElementById('resumen-nombre').textContent=document.getElementById('nombreJugador').value||'-- Opcional --';actualizarWsp();});
+document.getElementById('idJugador').addEventListener('input',()=>{document.getElementById('resumen-id').textContent=document.getElementById('idJugador').value||'-- Pon tu ID --';actualizarWsp();});
+</script>
+</body>
+</html>
