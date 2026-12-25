@@ -53,8 +53,10 @@ header{position:sticky;top:0;z-index:30;background:#12121F;display:flex;justify-
 <div id="pantalla-tienda" class="pantalla activa">
 <div class="hero"><img src="banner1.jpg"><div class="hero-text"><span class="badge">⚡ RECARGA DIRECTA</span><h1>Free Fire</h1><p>Diamantes, Pases y Membresías</p></div></div>
 <div class="catalogo">
-<div class="cat-card" onclick="irAFF()"><img src="banner1.jpg"><div><b>Free Fire</b><p>Diamantes</p></div></div>
-<div class="cat-card"><div style="height:95px;display:flex;align-items:center;justify-content:center;font-size:30px">🎯</div><div><b>Blood Strike</b><p>Próximamente</p></div></div>
+<div class="cat-card" onclick="irAFF()"><img src="banner1.jpg"><div><b>Free Fire</b><p>Diamantes</p><span style="color:#00E676;font-weight:900">VER →</span></div></div>
+<div class="cat-card" onclick="alert('Blood Strike próximamente')"><div style="height:95px;display:flex;align-items:center;justify-content:center;font-size:30px">🎯</div><div><b>Blood Strike</b><p>Próximamente</p><span style="color:#00E676;font-weight:900">PRÓXIMAMENTE</span></div></div>
+<div class="cat-card" onclick="alert('Mobile Legends próximamente')"><div style="height:95px;display:flex;align-items:center;justify-content:center;font-size:30px">⚔️</div><div><b>Mobile Legends</b><p>Próximamente</p><span style="color:#00E676;font-weight:900">PRÓXIMAMENTE</span></div></div>
+<div class="cat-card" onclick="alert('Roblox próximamente')"><div style="height:95px;display:flex;align-items:center;justify-content:center;font-size:30px">🧱</div><div><b>Roblox</b><p>Próximamente</p><span style="color:#00E676;font-weight:900">PRÓXIMAMENTE</span></div></div>
 </div>
 <div class="social"><h3>SÍGUENOS</h3><a href="https://chat.whatsapp.com/Kti2er2QQ2w3ZQ376Het12" target="_blank">👥 Grupo WhatsApp</a><a href="https://www.tiktok.com/@centro_de_recargas_rk" target="_blank">🎵 TikTok</a><a href="https://www.instagram.com/recargas_rk_2026" target="_blank">📸 Instagram</a></div>
 <a class="btn-ayuda" href="https://wa.me/51918465272" target="_blank">💬 ¿DUDAS? WHATSAPP</a>
@@ -81,11 +83,18 @@ header{position:sticky;top:0;z-index:30;background:#12121F;display:flex;justify-
 <button onclick="mostrarTab('cajas',this)">Cajas</button>
 </div>
 
+<div style="padding:14px 12px 10px;font-weight:900;font-size:15px">💎 DIAMANTES</div>
 <div class="seccion-prod activa" id="tab-diamantes"><div class="grid2" id="grid-diamantes"></div></div>
+
+<div style="padding:14px 12px 10px;font-weight:900;font-size:15px">🎟️ PASES Y MEMBRESÍAS</div>
 <div class="seccion-prod" id="tab-pases"><div class="grid2">
 <div class="card-prod" onclick="elegir(this,'1 Pase Booyah',5)"><div class="img"><img src="pase.jpg"></div><div class="body"><b>1 Pase Booyah</b><div class="viejo">S/ 6.50</div><div class="precio">S/ 5.00</div><button class="btn">COMPRAR ></button></div></div>
 </div></div>
+
+<div style="padding:14px 12px 10px;font-weight:900;font-size:15px">🔷 FRAGMENTOS</div>
 <div class="seccion-prod" id="tab-fragmentos"><div class="grid2" id="grid-fragmentos"></div></div>
+
+<div style="padding:14px 12px 10px;font-weight:900;font-size:15px">📦 CAJAS DE FRAGMENTOS</div>
 <div class="seccion-prod" id="tab-cajas"><div class="grid2" id="grid-cajas"></div></div>
 
 <div class="card"><h3>🧾 RESUMEN</h3>
